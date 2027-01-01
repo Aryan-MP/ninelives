@@ -1,0 +1,12 @@
+{
+  "task": "write a note, open a pull request, comment on it",
+  "spec": {
+    "files": { "notes.txt": "start\n" },
+    "script": [
+      { "tool": "append_file", "args": { "path": "notes.txt", "text": "one more line\n" } },
+      { "tool": "create_pr", "args": { "title": "Add a line", "body": "One more line in notes.txt" } },
+      { "tool": "post_comment", "args": { "body": "Ready for review" } },
+      { "tool": "read_file", "args": { "path": "notes.txt" } }
+    ]
+  }
+}

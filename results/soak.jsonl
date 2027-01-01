@@ -1,0 +1,2 @@
+{"go":"go1.27.5","lease":"1s","on":"darwin/arm64","settle":"800ms","when":"2027-01-01"}
+{"group":"soak","name":"random kills","jobs":1000,"done":1000,"kills":195,"took_over":190,"restarts":0,"want":10000,"once":10000,"repeated":0,"missing":0,"bad_files":0,"seconds":36}

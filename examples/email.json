@@ -1,0 +1,8 @@
+{
+  "task": "send one email, which can't be looked up afterwards",
+  "spec": {
+    "script": [
+      { "tool": "send_email", "args": { "to": "team@example.com", "body": "The build is ready" } }
+    ]
+  }
+}
