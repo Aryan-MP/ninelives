@@ -1,0 +1,2 @@
+{"go":"go1.27.5","lease":"1s","on":"darwin/arm64","settle":"800ms","when":"2027-01-01"}
+{"group":"soak","name":"database restarts","jobs":400,"done":400,"kills":0,"took_over":0,"restarts":3,"want":4000,"once":4000,"repeated":0,"missing":0,"bad_files":0,"seconds":17}

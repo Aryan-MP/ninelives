@@ -1,0 +1,33 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+env:
+  NINELIVES_DB: postgres://ninelives:ninelives@127.0.0.1:55432/ninelives
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: make db
+      - run: make lint
+      - run: make test
+  kill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: make db
+      - run: go run ./cmd/killtest run -parallel 8 -out kill.jsonl
+      - run: go run ./cmd/killtest soak
+      - run: make restart
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: kill-results, path: kill.jsonl, if-no-files-found: ignore }
