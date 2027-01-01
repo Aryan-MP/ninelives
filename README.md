@@ -1,3 +1,10 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (max-width: 600px)" srcset="assets/banner-phone-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.webp">
+  <source media="(max-width: 600px)" srcset="assets/banner-phone.webp">
+  <img src="assets/banner.webp" width="100%" alt="Nine Lives: runs AI agent jobs that survive the death of their worker. 195 workers killed, 0 jobs lost. Nine glass tubes of light; when one goes out, the one beside it takes over.">
+</picture>
+
 # Nine Lives
 
 A runner for AI agent jobs that survive the death of the machine running them.
